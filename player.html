@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        overflow: hidden;
+    }
+    #player {
+        width: 100%;
+        height: 100%;
+    }
+    </style>
+</head>
+<body>
+    <div id="player"></div>
+
+    <script>
+    // Lit le paramètre ?v=VIDEO_ID dans l'URL
+    function getQueryParams(qs) {
+        var params = {};
+        var re = /[?&]?([^=]+)=([^&]*)/g;
+        var tokens;
+        while (tokens = re.exec(qs)) {
+            params[decodeURIComponent(tokens[1])] = decodeURIComponent(tokens[2]);
+        }
+        return params;
+    }
+
+    var query = getQueryParams(document.location.search);
+    var VIDEO_ID = query.v || "";
+
+    // Charge l'API officielle YouTube IFrame (c'est ça qui évite l'erreur 153,
+    // contrairement à une <iframe src="youtube.com/embed/..."> écrite à la main)
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName("script")[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player("player", {
+            videoId: VIDEO_ID,
+            playerVars: {
+                autoplay: 1,
+                controls: 1,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1
+            }
+        });
+    }
+    </script>
+</body>
+</html>
